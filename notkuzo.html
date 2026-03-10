@@ -1,1 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>truelykuzo | Shorts</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Inter,Arial,sans-serif;
+background:#050b1a;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+text-align:center;
+padding:40px 20px;
+background:linear-gradient(180deg,#1e6bff,#0b1b3d);
+}
+
+header h1{
+font-family:Orbitron;
+margin:0;
+font-size:40px;
+letter-spacing:2px;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:25px;
+padding:12px;
+background:#020617;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a{
+color:#9ec2ff;
+text-decoration:none;
+font-weight:600;
+}
+
+nav a:hover{color:white}
+
+.hero{
+text-align:center;
+padding:50px 20px;
+max-width:800px;
+margin:auto;
+}
+
+.btn{
+display:inline-block;
+padding:14px 30px;
+background:#1e6bff;
+border-radius:10px;
+color:white;
+text-decoration:none;
+margin-top:20px;
+font-weight:600;
+box-shadow:0 10px 30px rgba(30,107,255,.5);
+}
+
+.section{
+padding:40px 20px;
+text-align:center;
+max-width:1200px;
+margin:auto;
+}
+
+/* shorts vertical feed */
+.shorts-feed{
+display:flex;
+overflow-x:auto;
+gap:20px;
+padding:20px 10px;
+scroll-snap-type:x mandatory;
+}
+
+.short-card{
+flex:0 0 260px;
+background:#0b1736;
+border-radius:20px;
+padding:10px;
+scroll-snap-align:start;
+box-shadow:0 10px 25px rgba(0,0,0,.6);
+transition:.25s;
+}
+
+.short-card:hover{
+transform:translateY(-6px);
+}
+
+.short-card iframe{
+width:100%;
+aspect-ratio:9/16;
+border:none;
+border-radius:14px;
+}
+
+.short-title{
+font-size:14px;
+padding:8px 4px;
+opacity:.8;
+}
+
+.about{
+max-width:700px;
+margin:auto;
+line-height:1.7;
+opacity:.9;
+}
+
+footer{
+margin-top:60px;
+padding:30px 20px;
+text-align:center;
+background:#020617;
+font-size:14px;
+opacity:.7;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>@truelykuzo</h1>
+<p>Gaming Shorts Creator</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#shorts">Shorts</a>
+<a href="#about">About</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Welcome to truelykuzo</h2>
+<p>Gaming shorts, quick gameplay clips, and fun moments.</p>
+<a class="btn" href="https://www.youtube.com/@truelykuzo" target="_blank">Subscribe</a>
+</section>
+
+<section class="section" id="shorts">
+<h2>Latest Shorts</h2>
+<p>Swipe sideways to watch shorts.</p>
+
+<div id="shortsContainer" class="shorts-feed"></div>
+
+</section>
+
+<section class="section" id="about">
+<h2>About</h2>
+<p class="about">
+truelykuzo shares gaming shorts, gameplay highlights, and fun gaming moments.
+Follow the channel for new gaming clips and exciting short content.
+</p>
+</section>
+
+<footer>
+<p>© 2026 truelykuzo Gaming</p>
+</footer>
+
+<script>
+// Version 2 auto-load latest channel videos
+const username = "truelykuzo";
+const rssUrl = `https://www.youtube.com/feeds/videos.xml?user=${username}`;
+
+fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(rssUrl)}`)
+.then(res=>res.json())
+.then(data=>{
+
+const parser = new DOMParser();
+const xml = parser.parseFromString(data.contents,"text/xml");
+const entries = xml.querySelectorAll("entry");
+
+const container = document.getElementById("shortsContainer");
+
+entries.forEach((entry,index)=>{
+if(index>10) return;
+
+const videoId = entry.querySelector("videoId").textContent;
+const title = entry.querySelector("title").textContent;
+
+const card = document.createElement("div");
+card.className="short-card";
+
+const iframe = document.createElement("iframe");
+iframe.src=`https://www.youtube.com/embed/${videoId}`;
+iframe.loading="lazy";
+
+const caption = document.createElement("div");
+caption.className="short-title";
+caption.textContent=title;
+
+card.appendChild(iframe);
+card.appendChild(caption);
+container.appendChild(card);
+});
+
+});
+</script>
+
+</body>
+</html>
 
